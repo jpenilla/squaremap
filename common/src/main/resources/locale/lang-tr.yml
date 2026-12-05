@@ -1,0 +1,145 @@
+render-in-progress: <red><world> dünyası için zaten bir harita oluşturma işlemi devam
+    ediyor.
+render-not-in-progress: <red>Şu anda çalışan bir harita oluşturma işlemi yok.
+cancelled-render: <green><world> dünyası için harita oluşturma işlemi iptal edildi.
+successfully-reset-map: <green>Harita başarıyla sıfırlandı.
+paused-renders: <green><world> dünyası için harita oluşturma işlemleri duraklatıldı.
+unpaused-renders: <green><world> dünyası için harita oluşturma işlemleri devam ettirildi.
+command:
+    message:
+        console-must-specify-player: <red>Bu komutu konsoldan çalıştırırken bir hedef
+            oyuncu belirtmelisiniz.
+        console-must-specify-world: <red>Bu komutu konsoldan çalıştırırken dünyayı
+            belirtmelisiniz.
+        no-such-world: '''<world>'' adında bir dünya bulunamadı.'
+        map-not-enabled-for-world: '''<world>'' dünyası için harita etkin değil.'
+        confirmation-required: <red>Onay gerekiyor. /<command> confirm komutunu kullanarak
+            onaylayın.
+        no-pending-commands: <red>Bekleyen bir komutunuz yok.
+        progresslogging:
+            enabled: <green>Harita oluşturma ilerlemesinin günlüğe kaydedilmesi etkinleştirildi.
+            disabled: <green>Harita oluşturma ilerlemesinin günlüğe kaydedilmesi devre
+                dışı bırakıldı.
+            set-rate: <green>İlerleme günlüğü aralığı </green><seconds><green> saniye
+                olarak ayarlandı.
+            statusmessage: 'İlerleme günlüğü etkin: <enabled>, aralık: <green><seconds></green>
+                saniye'
+        help:
+            help: squaremap komut yardımı
+            command: Komut
+            description: Açıklama
+            no_description: Açıklama yok
+            arguments: Argümanlar
+            optional: İsteğe bağlı
+            showing_results_for_query: Arama sorgusu için sonuçlar gösteriliyor
+            no_results_for_query: Arama sorgusu için sonuç bulunamadı
+            available_commands: Kullanılabilir Komutlar
+            click_to_show_help: Bu komutun yardımını görüntülemek için tıklayın
+            page_out_of_range: 'Hata: <page> numaralı sayfa geçerli aralıkta değil.
+                Geçerli aralık: [1, <max_pages>]'
+            click_for_next_page: Sonraki sayfa için tıklayın
+            click_for_previous_page: Önceki sayfa için tıklayın
+        exception:
+            command-execution: <red>Bu komut çalıştırılırken dahili bir hata oluştu.
+            no-permission: |-
+                <red>Üzgünüz, bu komutu kullanma izniniz yok.
+                Bunun bir hata olduğunu düşünüyorsanız lütfen sunucu yöneticileriyle iletişime geçin.
+            invalid-argument: <red>Geçersiz komut argümanı<white>:</white> <gray><message>
+            invalid-sender-type: <red>Geçersiz komut gönderen türü. <gray><required_sender_type></gray>
+                türünde olmalısınız.
+            invalid-syntax: <red>Geçersiz komut sözdizimi. Doğru kullanım<white>:</white>
+                <gray><correct_syntax>
+        parser-exception:
+            string: '''''<input>'''' girdisi, <string_mode> türünde geçerli bir metin
+                değil.'
+            number: '''''<input>'''' girdisi, <min> ile <max> aralığında geçerli bir
+                sayı değil.'
+            location:
+                invalid_format: '''''<input>'''' geçerli bir konum değil. Gerekli
+                    biçim: ''''<x> <z>'''''
+                mixed_local_absolute: Yerel ve mutlak koordinatlar birlikte kullanılamaz.
+                    (Ya tüm koordinatlarda '^' kullanılmalı ya da hiçbirinde kullanılmamalıdır.)
+            selector:
+                malformed: '''<input>'' seçicisinin biçimi hatalı.'
+                too_many_players: Tek oyuncu seçicisinde birden fazla oyuncu seçildi.
+                non_player_in_player_selector: Oyuncu seçicisinde oyuncu olmayan varlık(lar)
+                    seçildi.
+        link: 'Haritayı açmak için tıklayın: <green><click:open_url:''<link>''><link>'
+    prefix: '<white>[<gradient:#C028FF:#5B00FF>squaremap</gradient>]</white> '
+    description:
+        help: squaremap komutları hakkında yardım alır
+        resetmap: Belirtilen dünyanın haritasını sıfırlar
+        confirm: Bekleyen bir komutu onaylar
+        reload: Eklentiyi yeniden yükler
+        full-render: Belirtilen dünya için haritanın tamamını oluşturur
+        cancel-render: Belirtilen dünya için harita oluşturma işlemini iptal eder
+        pause-render: Belirtilen dünya için tüm harita oluşturma işlemlerini duraklatır
+        radius-render: Belirtilen yarıçap içinde harita oluşturur
+        progresslogging:
+            status: Harita oluşturma ilerleme günlüğünün mevcut ayarlarını gösterir
+            toggle: İlerleme günlüğünü açar veya kapatır
+            rate: Harita oluşturma ilerlemesinin günlüğe kaydedilme aralığını saniye
+                cinsinden ayarlar
+        hide: Bir oyuncuyu harita görünümünde gizler
+        show: Bir oyuncuyu harita görünümünde gösterir
+        link: Mevcut konumunuzdaki haritanın bağlantısını verir
+    argument:
+        optional-world: Belirtilmezse oyuncunun bulunduğu dünya varsayılan olarak
+            kullanılır
+        optional-center: Belirtilmezse varsayılan merkez (<white>0<gray>,</gray> 0</white>)
+            olur
+        optional-player: Belirtilmezse komutu çalıştıran oyuncu varsayılan olarak
+            kullanılır (konsoldan çalıştırılıyorsa oyuncu belirtilmelidir)
+        help-query: Yardım sorgusu
+    hide:
+        already-hidden: <red><player> zaten haritada gizli.
+        hidden: <green><player> artık haritada gizli.
+    show:
+        not-hidden: <red><player> haritada gizli değil.
+        shown: <green><player> artık haritada gizli değil.
+click-to-copy: Panoya kopyalamak için tıklayın
+click-for-help: Yardım için tıklayın
+click-to-confirm: Onaylamak için tıklayın
+click-to-toggle: Açıp kapatmak için tıklayın
+plugin-reloaded: <green><name> v<version> yeniden yüklendi
+ui:
+    page-title: squaremap - {world}
+    coordinates: Koordinatlar<br/>{x}, {z}
+    sidebar:
+        player-list: Oyuncular ({cur}/{max})
+        world-list: Dünyalar
+    layers:
+        player-tracker: Oyuncular
+        world-spawn: Başlangıç noktası
+        world-border: Dünya sınırı
+log:
+    started-full-render: <world> dünyası için tam harita oluşturma işlemi başlatıldı
+    started-radius-render: <world> dünyası için yarıçap haritası oluşturma işlemi
+        başlatıldı
+    scanning-region-files: <world> dünyasının bölge dosyaları taranıyor... (bu biraz
+        zaman alabilir)
+    found-total-region-files: Toplam <total> bölge dosyası bulundu
+    finished-rendering: <world> dünyasının haritası oluşturuldu
+    cancelled-rendering: <world> dünyasının haritası oluşturma işlemi kesintiye uğradı
+    resumed-rendering: <world> dünyasının haritası oluşturma işlemine devam edildi
+    scanning-region-progress: '(<percent>) Dünya: <world> Parçalar: <current_chunks>/<total_chunks>
+        Geçen süre: <elapsed> Tahmini kalan süre: <eta> Hız: <rate> parça/sn'
+    scanning-region-progress-with-regions: '(<percent>) Dünya: <world> Bölgeler: <current_regions>/<total_regions>
+        Parçalar: <current_chunks>/<total_chunks> Geçen süre: <elapsed> Tahmini kalan
+        süre: <eta> Hız: <rate> parça/sn'
+    internal-web-disabled: Dahili web sunucusu config.yml dosyasında devre dışı bırakılmış.
+    internal-web-started: Dahili web sunucusu <bind>:<port> adresinde çalışıyor.
+    internal-web-stopped: Dahili web sunucusu durduruldu.
+    internal-web-start-error: Dahili web sunucusu başlatılamadı.
+    could-not-create-directory: Dizin oluşturulamadı! <path>
+    could-not-read-image: '''<path>'' harita görseli okunamadı (görsel bozulmuş olabilir).
+        Görselin üzerine yazılacak.'
+    could-not-save-image: Harita görseli '<path>' konumuna kaydedilemedi.
+    internal-web-not-running: Dahili web sunucusunda bir hata oluştu.
+    update-checker:
+        fetching-version-information: Sürüm bilgileri alınıyor...
+        behind-branch: squaremap, '<branch>' dalının <behind> sürüm gerisinde!
+        download-dev-builds: 'Geliştirici sürümlerini buradan indirin: <link>'
+        unknown-commit: '''<commit>'' commit''i bilinmiyor; güncellemeler denetlenemiyor.'
+        behind-releases: squaremap, mevcut sürümün <behind> sürüm gerisinde.
+        download-release: 'En son sürümü (<latest>) buradan indirin: <link>'
