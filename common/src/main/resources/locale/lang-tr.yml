@@ -1,8 +1,8 @@
 render-in-progress: <red><world> dünyası için zaten bir harita oluşturma işlemi devam
     ediyor.
-render-not-in-progress: <red>Şu anda çalışan bir harita oluşturma işlemi yok.
+render-not-in-progress: <red>Şu anda <world> dünyası için çalışan bir harita oluşturma işlemi yok.
 cancelled-render: <green><world> dünyası için harita oluşturma işlemi iptal edildi.
-successfully-reset-map: <green>Harita başarıyla sıfırlandı.
+successfully-reset-map: <green><world> dünyasının naritası başarıyla sıfırlandı.
 paused-renders: <green><world> dünyası için harita oluşturma işlemleri duraklatıldı.
 unpaused-renders: <green><world> dünyası için harita oluşturma işlemleri devam ettirildi.
 command:
@@ -15,7 +15,7 @@ command:
         map-not-enabled-for-world: '''<world>'' dünyası için harita etkin değil.'
         confirmation-required: <red>Onay gerekiyor. /<command> confirm komutunu kullanarak
             onaylayın.
-        no-pending-commands: <red>Bekleyen bir komutunuz yok.
+        no-pending-commands: <red>Bekleyen bir komut yok.
         progresslogging:
             enabled: <green>Harita oluşturma ilerlemesinin günlüğe kaydedilmesi etkinleştirildi.
             disabled: <green>Harita oluşturma ilerlemesinin günlüğe kaydedilmesi devre
