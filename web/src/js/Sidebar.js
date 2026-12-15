@@ -30,7 +30,7 @@ class Sidebar {
         });
         document.body.appendChild(this.sidebar);
 
-        this.pin = new Pin(json.pinned === "pinned");
+        this.pin = new Pin(json.pinned === "pinned", show && json.pinned !== "hide");
         this.show(this.pin.pinned);
         if (json.pinned !== "hide") {
             this.sidebar.appendChild(this.pin.element);
