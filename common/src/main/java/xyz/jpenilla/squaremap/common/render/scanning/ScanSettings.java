@@ -22,12 +22,12 @@ public record ScanSettings(
     Set<Block> iterateUpBaseBlocks
 ) {
     /**
-     * Blocks beyond a chunk whose biomes a scan may read: the blend radius plus the biome zoom margin.
+     * Blocks beyond a chunk whose biomes a scan may read: the blend radius.
      *
      * @return the biome margin
      */
     public int biomeMargin() {
-        return this.biomeBlend + BiomeColorSampler.ZOOM_MARGIN;
+        return this.biomeBlend;
     }
 
     public static ScanSettings capture(final MapWorldInternal world) {

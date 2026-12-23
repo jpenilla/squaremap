@@ -113,7 +113,7 @@ class ChunkSnapshotFactoryTest {
             IntStream.range(0, chunk.getSectionsCount())
                 .mapToObj(i -> new SerializableChunkData.SectionData(chunk.getMinSectionY() + i, chunk.getSection(i), null, null))
                 .toList(),
-            List.of(), List.of(), new CompoundTag()
+            null, List.of(), List.of(), new CompoundTag()
         ).write();
     }
 }

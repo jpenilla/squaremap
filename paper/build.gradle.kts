@@ -1,3 +1,4 @@
+import org.gradle.api.artifacts.component.ModuleComponentIdentifier
 import io.papermc.paperweight.userdev.ReobfArtifactConfiguration
 import xyz.jpenilla.resourcefactory.bukkit.BukkitPluginYaml
 import xyz.jpenilla.runpaper.task.RunServer
@@ -23,6 +24,13 @@ dependencies {
 
   implementation(libs.cloudPaper)
   implementation(libs.bStatsBukkit)
+}
+
+// Paper 26.4 ships a Configurate fork with the same capabilities; compile against the version we shade.
+configurations.compileClasspath {
+  resolutionStrategy.capabilitiesResolution.all {
+    candidates.firstOrNull { (it.id as? ModuleComponentIdentifier)?.group == "org.spongepowered" }?.let { select(it) }
+  }
 }
 
 tasks {

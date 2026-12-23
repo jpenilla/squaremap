@@ -9,7 +9,6 @@ import java.lang.reflect.Field;
 import java.nio.file.Path;
 import javax.imageio.ImageIO;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.util.Mth;
 import net.minecraft.world.level.biome.Biome;
 import xyz.jpenilla.squaremap.common.SquaremapDirectories;
 import xyz.jpenilla.squaremap.common.config.WorldAdvanced;
@@ -52,8 +51,8 @@ public record BiomeColorTables(
         final Reference2IntMap<Biome> waterColors = new Reference2IntOpenHashMap<>();
 
         for (final Biome biome : MinecraftRegistries.biomeRegistry(level)) {
-            float temperature = Mth.clamp(biome.getBaseTemperature(), 0.0F, 1.0F);
-            float humidity = Mth.clamp(downfall(biome), 0.0F, 1.0F);
+            float temperature = Math.clamp(biome.getBaseTemperature(), 0.0F, 1.0F);
+            float humidity = Math.clamp(downfall(biome), 0.0F, 1.0F);
             grassColors.put(
                 biome,
                 biome.getSpecialEffects().grassColorOverride()

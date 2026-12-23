@@ -160,9 +160,9 @@ class SectionDecoderTest {
     private static CompoundTag biomesTag(final int paletteSize) {
         final Random random = new Random(paletteSize);
         final PalettedContainer<Holder<Biome>> container = factory.createForBiomes();
-        for (int i = 0; i < 64; i++) {
+        for (int i = 0; i < 4096; i++) {
             final Holder<Biome> biome = allBiomes.get(i < paletteSize ? i : random.nextInt(paletteSize));
-            container.set(i & 3, i >> 4, i >> 2 & 3, biome);
+            container.set(i & 15, i >> 8, i >> 4 & 15, biome);
         }
         final CompoundTag tag = (CompoundTag) factory.biomeContainerCodec().encodeStart(NbtOps.INSTANCE, container).getOrThrow();
         assertEquals(paletteSize, tag.getListOrEmpty("palette").size());
@@ -195,7 +195,7 @@ class SectionDecoderTest {
     }
 
     private static void assertBiomesMatch(final CompoundTag tag) {
-        assertSectionDataMatch(vanillaBiomes(tag), decodeBiomes(tag), 64);
+        assertSectionDataMatch(vanillaBiomes(tag), decodeBiomes(tag), 4096);
     }
 
     // For fixtures that decode; any exception fails the test.

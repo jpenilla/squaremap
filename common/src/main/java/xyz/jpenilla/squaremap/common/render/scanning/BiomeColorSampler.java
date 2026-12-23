@@ -4,9 +4,7 @@ import it.unimi.dsi.fastutil.longs.Long2ReferenceLinkedOpenHashMap;
 import java.util.Set;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
-import net.minecraft.core.QuartPos;
 import net.minecraft.world.level.biome.Biome;
-import net.minecraft.world.level.biome.BiomeManager;
 import net.minecraft.world.level.biome.BiomeResolver;
 import net.minecraft.world.level.biome.BiomeSpecialEffects;
 import net.minecraft.world.level.block.Block;
@@ -22,10 +20,6 @@ import xyz.jpenilla.squaremap.common.util.Colors;
 
 @DefaultQualifier(NonNull.class)
 final class BiomeColorSampler {
-    /**
-     * Blocks beyond a position whose biome cells {@link BiomeManager#getBiome(int, int, int)} may read.
-     */
-    static final int ZOOM_MARGIN = 2;
     private static final int BLOCKPOS_BIOME_CACHE_SIZE = 4096;
 
     private static final Set<Block> GRASS_COLOR_BLOCKS = Set.of(
@@ -56,21 +50,18 @@ final class BiomeColorSampler {
     private final BlockPos.MutableBlockPos mutablePos = new BlockPos.MutableBlockPos();
     private final Long2ReferenceLinkedOpenHashMap<Biome> biomeCache = new Long2ReferenceLinkedOpenHashMap<>(BLOCKPOS_BIOME_CACHE_SIZE);
     private final BiomeColorTables colorData;
-    private final BiomeManager biomeManager;
     private final BiomeResolver fallbackBiomes;
     private final SnapshotLookup snapshots;
     private final int blend;
 
     BiomeColorSampler(
         final BiomeColorTables colorData,
-        final BiomeManager biomeManager,
         final BiomeResolver fallbackBiomes,
         final int blend,
         final SnapshotLookup snapshots
     ) {
         this.blend = blend;
         this.colorData = colorData;
-        this.biomeManager = biomeManager.withDifferentSource(this::noiseBiome);
         this.fallbackBiomes = fallbackBiomes;
         this.snapshots = snapshots;
     }
@@ -174,21 +165,19 @@ final class BiomeColorSampler {
      * @return the biome, or {@code null} if samples may resolve to different biomes
      */
     private @Nullable Biome uniformBlendBiome(final BlockPos pos) {
-        // Samples cover [pos - blend, pos + blend) at pos's Y, and each zoomed lookup reads
-        // cells up to ZOOM_MARGIN blocks further on every axis.
-        final int reach = this.blend + ZOOM_MARGIN;
+        // Samples cover [pos - blend, pos + blend) at pos's Y.
         @Nullable Holder<Biome> uniform = null;
-        for (int chunkX = (pos.getX() - reach) >> 4; chunkX <= (pos.getX() + reach - 1) >> 4; chunkX++) {
-            for (int chunkZ = (pos.getZ() - reach) >> 4; chunkZ <= (pos.getZ() + reach - 1) >> 4; chunkZ++) {
+        for (int chunkX = (pos.getX() - this.blend) >> 4; chunkX <= (pos.getX() + this.blend - 1) >> 4; chunkX++) {
+            for (int chunkZ = (pos.getZ() - this.blend) >> 4; chunkZ <= (pos.getZ() + this.blend - 1) >> 4; chunkZ++) {
                 final @Nullable ChunkSnapshot chunk = this.snapshots.get(chunkX, chunkZ);
                 if (chunk == null) {
                     return null;
                 }
-                final @Nullable Holder<Biome> below = chunk.uniformBiome(pos.getY() - ZOOM_MARGIN);
-                if (below == null || below != chunk.uniformBiome(pos.getY() + ZOOM_MARGIN) || uniform != null && uniform != below) {
+                final @Nullable Holder<Biome> biome = chunk.uniformBiome(pos.getY());
+                if (biome == null || uniform != null && uniform != biome) {
                     return null;
                 }
-                uniform = below;
+                uniform = biome;
             }
         }
         return uniform == null ? null : uniform.value();
@@ -201,7 +190,7 @@ final class BiomeColorSampler {
             return cached;
         }
 
-        final Biome biome = this.biomeManager.getBiome(pos).value();
+        final Biome biome = this.lookupBiome(pos.getX(), pos.getY(), pos.getZ()).value();
 
         if (this.biomeCache.size() >= BLOCKPOS_BIOME_CACHE_SIZE) {
             this.biomeCache.removeLast();
@@ -210,11 +199,11 @@ final class BiomeColorSampler {
         return biome;
     }
 
-    private Holder<Biome> noiseBiome(final int quartX, final int quartY, final int quartZ) {
-        final @Nullable ChunkSnapshot chunk = this.snapshots.get(QuartPos.toSection(quartX), QuartPos.toSection(quartZ));
-        final BiomeResolver noiseBiomeSource = chunk == null
+    private Holder<Biome> lookupBiome(final int x, final int y, final int z) {
+        final @Nullable ChunkSnapshot chunk = this.snapshots.get(x >> 4, z >> 4);
+        final BiomeResolver biomes = chunk == null
             ? this.fallbackBiomes // no eligible chunk exists, this will get from the chunk generator
             : chunk;
-        return noiseBiomeSource.getNoiseBiome(quartX, quartY, quartZ);
+        return biomes.getBiome(x, y, z);
     }
 }

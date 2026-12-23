@@ -4,8 +4,6 @@ import java.util.EnumMap;
 import java.util.Map;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
-import net.minecraft.core.QuartPos;
-import net.minecraft.util.Mth;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.LevelHeightAccessor;
 import net.minecraft.world.level.biome.Biome;
@@ -84,20 +82,19 @@ record ChunkSnapshotImpl(
     }
 
     @Override
-    public Holder<Biome> getNoiseBiome(final int quartX, final int quartY, final int quartZ) {
-        final int minQuartY = QuartPos.fromBlock(this.getMinY());
-        final int maxQuartY = minQuartY + QuartPos.fromBlock(this.getHeight()) - 1;
-        final int clampedQuartY = Mth.clamp(quartY, minQuartY, maxQuartY);
-        final int sectionIndex = this.getSectionIndex(QuartPos.toBlock(clampedQuartY));
+    public Holder<Biome> getBiome(final int x, final int y, final int z) {
+        // Since 26.4 sections store the final biome of every block, no zooming is needed.
+        final int clampedY = Math.clamp(y, this.getMinY(), this.getMaxY());
+        final int sectionIndex = this.getSectionIndex(clampedY);
         final @Nullable Holder<Biome> uniform = this.uniformBiomes[sectionIndex];
         if (uniform != null) {
             return uniform;
         }
-        return this.biomes[sectionIndex].get((clampedQuartY & 3) << 4 | (quartZ & 3) << 2 | quartX & 3);
+        return this.biomes[sectionIndex].get((clampedY & 15) << 8 | (z & 15) << 4 | x & 15);
     }
 
     @Override
     public @Nullable Holder<Biome> uniformBiome(final int y) {
-        return this.uniformBiomes[this.getSectionIndex(Mth.clamp(y, this.getMinY(), this.getMaxY()))];
+        return this.uniformBiomes[this.getSectionIndex(Math.clamp(y, this.getMinY(), this.getMaxY()))];
     }
 }
