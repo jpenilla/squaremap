@@ -17,7 +17,7 @@ import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.chunk.ImposterProtoChunk;
 import net.minecraft.world.level.chunk.status.ChunkStatus;
 import net.minecraft.world.level.dimension.DimensionType;
-import net.minecraft.world.level.levelgen.BelowZeroRetrogen;
+import net.minecraft.world.level.levelgen.RetroGen;
 import org.bukkit.Server;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.checkerframework.checker.nullness.qual.NonNull;
@@ -60,7 +60,7 @@ record PaperChunkSnapshotProvider(
 
             if (chunkHolder != null) {
                 final @Nullable ChunkAccess chunk = unwrap(chunkHolder.getChunkIfPresentUnchecked(ChunkStatus.EMPTY));
-                if (chunk != null && ChunkSnapshotEligibility.get(chunk.getPersistedStatus(), chunk.getBelowZeroRetrogen()) == ChunkSnapshotEligibility.ELIGIBLE) {
+                if (chunk != null && ChunkSnapshotEligibility.get(chunk.getPersistedStatus(), chunk.getRetroGen()) == ChunkSnapshotEligibility.ELIGIBLE) {
                     return CompletableFuture.completedFuture(ChunkSnapshotFactory.snapshotLiveChunk(this.level, chunk));
                 }
             }
@@ -82,7 +82,7 @@ record PaperChunkSnapshotProvider(
                 }
                 final CompoundTag tag = chunkMap.upgradeChunkTag(ChunkSnapshotFactory.ownedForUpgrade(rawTag));
                 final ChunkStatus status = tag.read(ChunkDataKeys.STATUS, ChunkStatus.CODEC).orElse(ChunkStatus.EMPTY);
-                final @Nullable BelowZeroRetrogen retroGen = tag.read(ChunkDataKeys.RETROGEN, BelowZeroRetrogen.CODEC).orElse(null);
+                final @Nullable RetroGen retroGen = tag.read(ChunkDataKeys.RETROGEN, RetroGen.CODEC).orElse(null);
                 return switch (ChunkSnapshotEligibility.get(status, retroGen)) {
                     case INELIGIBLE -> CompletableFuture.completedFuture(null);
                     case ELIGIBLE -> {
@@ -115,7 +115,7 @@ record PaperChunkSnapshotProvider(
                         if (unwrapped == null) {
                             load.complete(null);
                         } else {
-                            switch (ChunkSnapshotEligibility.get(unwrapped.getPersistedStatus(), unwrapped.getBelowZeroRetrogen())) {
+                            switch (ChunkSnapshotEligibility.get(unwrapped.getPersistedStatus(), unwrapped.getRetroGen())) {
                                 case INELIGIBLE -> load.complete(null);
                                 case ELIGIBLE -> load.complete(ChunkSnapshotFactory.snapshotLiveChunk(this.level, unwrapped));
                                 // EMPTY only reads the chunk. Finish eligible upgrades before snapshotting;
@@ -140,7 +140,7 @@ record PaperChunkSnapshotProvider(
             final @Nullable ChunkAccess completed = unwrap(chunk);
             if (completed == null) {
                 result.complete(null);
-            } else if (ChunkSnapshotEligibility.get(completed.getPersistedStatus(), completed.getBelowZeroRetrogen()) != ChunkSnapshotEligibility.ELIGIBLE) {
+            } else if (ChunkSnapshotEligibility.get(completed.getPersistedStatus(), completed.getRetroGen()) != ChunkSnapshotEligibility.ELIGIBLE) {
                 result.completeExceptionally(new IllegalStateException("Chunk upgrade did not finish: " + completed.getPos()));
             } else {
                 result.complete(ChunkSnapshotFactory.snapshotLiveChunk(this.level, completed));

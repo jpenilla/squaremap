@@ -25,7 +25,7 @@ import net.minecraft.world.level.chunk.UpgradeData;
 import net.minecraft.world.level.chunk.status.ChunkStatus;
 import net.minecraft.world.level.chunk.storage.SerializableChunkData;
 import net.minecraft.world.level.levelgen.Heightmap;
-import net.minecraft.world.level.levelgen.BelowZeroRetrogen;
+import net.minecraft.world.level.levelgen.RetroGen;
 import org.checkerframework.checker.nullness.qual.Nullable;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
@@ -66,16 +66,18 @@ class ChunkDataKeysTest {
 
     @Test
     void pendingRetrogenUsesExpectedKey() {
-        // Build through the codec because BelowZeroRetrogen has no public constructor.
+        // Build through the codec because RetroGen has no public constructor.
         final CompoundTag input = new CompoundTag();
         input.store("target_status", ChunkStatus.CODEC, ChunkStatus.FULL);
-        final BelowZeroRetrogen pending = BelowZeroRetrogen.CODEC.parse(NbtOps.INSTANCE, input).getOrThrow();
+        input.put("statuses_to_rerun", new ListTag());
+        input.putBoolean("has_below_zero_retrogen", true);
+        final RetroGen pending = RetroGen.CODEC.parse(NbtOps.INSTANCE, input).getOrThrow();
         final CompoundTag data = emptyChunkData(pending).write();
-        final BelowZeroRetrogen decoded = data.read(ChunkDataKeys.RETROGEN, BelowZeroRetrogen.CODEC).orElseThrow();
+        final RetroGen decoded = data.read(ChunkDataKeys.RETROGEN, RetroGen.CODEC).orElseThrow();
         assertEquals(ChunkStatus.FULL, decoded.targetStatus());
     }
 
-    private static SerializableChunkData emptyChunkData(final @Nullable BelowZeroRetrogen retroGen) {
+    private static SerializableChunkData emptyChunkData(final @Nullable RetroGen retroGen) {
         final MappedRegistry<Biome> biomes = new MappedRegistry<>(Registries.BIOME, Lifecycle.stable());
         biomes.register(Biomes.PLAINS, new Biome.BiomeBuilder()
             .temperature(0.8F)
@@ -90,7 +92,7 @@ class ChunkDataKeysTest {
             null, retroGen, UpgradeData.EMPTY, Map.of(Heightmap.Types.WORLD_SURFACE, new long[20]),
             new ChunkAccess.PackedTicks(List.of(), List.of()), new ShortList[1], false,
             List.of(new SerializableChunkData.SectionData(-4, new LevelChunkSection(factory), null, null)),
-            List.of(), List.of(), new CompoundTag()
+            null, List.of(), List.of(), new CompoundTag()
         );
     }
 }

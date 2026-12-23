@@ -39,8 +39,7 @@ public abstract class AbstractFluidColorExporter {
             final Block block = entry.getValue();
             final @Nullable Fluid fluid = this.fluid(block);
             if (fluid == null
-                || fluid == Fluids.WATER || fluid == Fluids.LAVA
-                || fluid == Fluids.FLOWING_WATER || fluid == Fluids.FLOWING_LAVA) {
+                || fluid == Fluids.WATER || fluid == Fluids.LAVA) {
                 return;
             }
             map.put(entry.getKey().identifier().toString(), this.colorFromClientFluidModel(fluid));

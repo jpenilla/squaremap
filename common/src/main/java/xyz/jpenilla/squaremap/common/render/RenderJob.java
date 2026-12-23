@@ -82,8 +82,7 @@ public final class RenderJob {
         this.scanners = ThreadLocal.withInitial(() -> new ChunkScanner(
             world.blockColors(),
             world.biomeColorTables(),
-            world.serverLevel().getBiomeManager(),
-            world.serverLevel()::getUncachedNoiseBiome,
+            world.serverLevel()::getUncachedBiome,
             this.settings,
             this.control
         ));

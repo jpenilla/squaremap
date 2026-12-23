@@ -2,7 +2,6 @@ package xyz.jpenilla.squaremap.common.config;
 
 import java.util.List;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.util.Mth;
 import org.spongepowered.configurate.ConfigurationNode;
 import org.spongepowered.configurate.serialize.SerializationException;
 import xyz.jpenilla.squaremap.common.visibilitylimit.VisibilityShape;
@@ -35,7 +34,7 @@ public final class WorldConfig extends AbstractWorldConfig<Config> {
 
     private void biomeSettings() {
         this.MAP_BIOMES = this.getBoolean("map.biomes.enabled", this.MAP_BIOMES);
-        this.MAP_BIOMES_BLEND = Mth.clamp(this.getInt("map.biomes.blend-biomes", this.MAP_BIOMES_BLEND), 0, 15);
+        this.MAP_BIOMES_BLEND = Math.clamp(this.getInt("map.biomes.blend-biomes", this.MAP_BIOMES_BLEND), 0, 15);
     }
 
     public boolean MAP_GLASS_CLEAR = true;

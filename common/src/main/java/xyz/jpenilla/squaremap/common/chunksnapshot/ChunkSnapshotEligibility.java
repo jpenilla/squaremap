@@ -1,7 +1,7 @@
 package xyz.jpenilla.squaremap.common.chunksnapshot;
 
 import net.minecraft.world.level.chunk.status.ChunkStatus;
-import net.minecraft.world.level.levelgen.BelowZeroRetrogen;
+import net.minecraft.world.level.levelgen.RetroGen;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 public enum ChunkSnapshotEligibility {
@@ -9,7 +9,7 @@ public enum ChunkSnapshotEligibility {
     ELIGIBLE,
     NEEDS_RETROGEN;
 
-    public static ChunkSnapshotEligibility get(final ChunkStatus status, final @Nullable BelowZeroRetrogen retroGen) {
+    public static ChunkSnapshotEligibility get(final ChunkStatus status, final @Nullable RetroGen retroGen) {
         if (retroGen == null) {
             return status.isOrAfter(ChunkStatus.FULL) ? ELIGIBLE : INELIGIBLE;
         }
