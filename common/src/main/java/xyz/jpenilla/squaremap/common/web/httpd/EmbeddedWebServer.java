@@ -2,7 +2,6 @@ package xyz.jpenilla.squaremap.common.web.httpd;
 
 import io.undertow.Undertow;
 import io.undertow.UndertowLogger;
-import io.undertow.UndertowOptions;
 import io.undertow.server.HttpHandler;
 import io.undertow.server.handlers.proxy.LoadBalancingProxyClient;
 import io.undertow.server.handlers.proxy.ProxyClient;
@@ -56,7 +55,6 @@ public final class EmbeddedWebServer {
 
     private static Undertow buildUndertow(final ResourceHandler resourceHandler) {
         return Undertow.builder()
-            .setServerOption(UndertowOptions.ENABLE_HTTP2, true)
             .addHttpListener(Config.HTTPD_PORT, Config.HTTPD_BIND)
             .setHandler(createHttpHandler(resourceHandler))
             .build();
